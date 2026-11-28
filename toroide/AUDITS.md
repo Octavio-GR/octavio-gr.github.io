@@ -182,6 +182,39 @@ Decision
 
 No architectural redesign or milestone reopening is required. This is a repository hygiene operation consistent with the project's existing operational-maturity principles. GitHub Pages deployment is verified through workflow runs #295 and #309. Local PowerShell 5.1 checks confirmed HTTP 200 for both https://octaviogro.xyz/ and https://www.octaviogro.xyz/, with the www hostname resolving to the canonical root URL. The evidence confirms HTTP availability and redirection, not a comprehensive security, accessibility, or performance assessment.
 
+### Audit #007 — DNS, HTTPS and Canonical Host
+
+Date:
+2026-11-28
+
+Status:
+Completed for DNS resolution, HTTPS enforcement, and canonical-host redirection. HSTS remains outside this audit scope.
+
+Summary
+
+Verified the apex and www DNS configuration, GitHub Pages HTTPS enforcement, and canonical redirection to the apex HTTPS hostname. Six HTTP/HTTPS checks returned the expected final canonical URL with HTTP 200.
+
+Verified Findings
+
+- The apex domain returned all four recommended GitHub Pages IPv4 addresses through public resolvers 1.1.1.1 and 8.8.8.8.
+- The apex domain returned all four recommended GitHub Pages IPv6 addresses.
+- The `www` CNAME points to `octavio-gr.github.io`; resulting A and AAAA records were verified.
+- GitHub Pages Enforce HTTPS is enabled.
+- HTTP requests to the apex and www hostnames redirected to `https://octaviogro.xyz/`.
+- Direct HTTPS requests to the apex, www, GitHub Pages root, and published checklist URL completed with HTTP 200 after canonicalization.
+- All six supplied test cases passed.
+- `Strict-Transport-Security` was absent from the six tested responses. HSTS is not enabled according to this evidence.
+- CAA could not be verified with the available PowerShell 5.1 DNS record-type enumeration; its state remains unknown.
+
+Limitations
+
+- The checks establish DNS resolution, HTTPS availability, canonical redirection, and HTTP response status only.
+- They do not establish a comprehensive TLS configuration assessment or full security, accessibility, or performance compliance.
+- HSTS hardening requires a separate design and authorization decision.
+
+Decision
+
+PT-019 is complete within its defined operational scope. Do not reopen it solely because HSTS is absent. Evaluate HSTS separately, including the deployment architecture, TLS termination, subdomain implications, and preload risks, before any configuration change.
 ---
 # Current Audit Status
 

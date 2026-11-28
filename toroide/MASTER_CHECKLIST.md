@@ -1,6 +1,6 @@
 # TOROIDE — CHECKLIST MAESTRO DE CONTINUIDAD Y CIERRE
 
-**Última reconciliación:** 2026-11-27
+**Última reconciliación:** 2026-11-28
 **Repositorio:** `Octavio-GR/octavio-gr.github.io`
 **Rama de referencia:** `main`
 **Línea base:** `7b0d186` — `docs: record verified deployment evidence`
@@ -48,6 +48,7 @@ Mantener una única lista rectora de tareas, decisiones, evidencia y criterios d
 - [x] `toroide/ROADMAP.md`, `docs/MILESTONES.md` y `toroide/TRACEABILITY.md`: se ajustaron las afirmaciones generales de verificación en `d153eee`; las limitaciones de cada exhibit siguen siendo autoritativas.
 - [x] `docs/EVIDENCE.md`: distingue afirmaciones, observaciones, artefactos y mediciones. El despliegue de la limpieza de respaldos se verificó en el run #309; la publicación documental PT-018 se verificó en el run #310.
 - [x] PT-018: publicar `docs/EVIDENCE.md` y `toroide/AUDITS.md` en el commit `7b0d186`; GitHub Actions run #310: `build`, `report-build-status` y `deploy` finalizaron en estado `success`.
+- [x] PT-019 — DNS, HTTPS y canonicalización: registros A y AAAA del apex y CNAME de www verificados mediante resolvers públicos; Enforce HTTPS habilitado en GitHub Pages; seis pruebas HTTP/HTTPS finalizaron en la URL canónica HTTPS con HTTP 200. Alcance cerrado el 2026-11-28. HSTS queda fuera del alcance y no está habilitado.
 - [x] `docs/PROOF.md`: conserva estados parciales o conceptuales cuando no hay evidencia suficiente para una conclusión más fuerte.
 - [x] `docs/EXHIBITS.md`: EX-001 a EX-005 mantienen estados distintos; no inferir conformidad WCAG 2.1 AA completa ni ausencia de toda actividad JavaScript de terceros.
 - [x] `docs/OBSERVATIONS.md`: se mantiene como descripción de identidad observable, no como backlog operativo.

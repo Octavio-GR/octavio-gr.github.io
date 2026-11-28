@@ -150,6 +150,22 @@ Status: Local maintenance verified; documentation and .gitignore changes committ
 
 Scope limitation: the local archive and manifest remain outside the public repository. GitHub Actions run #309 confirms successful build and deployment for commit adc1fa5. Local PowerShell 5.1 checks returned HTTP 200 for both https://octaviogro.xyz/ and https://www.octaviogro.xyz/; the www hostname resolved to the canonical root URL https://octaviogro.xyz/. These checks establish HTTP availability and redirection only; they are not a full security, accessibility, or performance audit.
 
+## DNS, HTTPS and Canonical Host — 2026-11-28
+
+Status: Completed for DNS resolution, HTTPS enforcement, and canonical-host redirection. The verification establishes the configured DNS records and observed HTTP behavior; it is not a comprehensive security audit.
+
+Verified findings:
+
+- The apex domain `octaviogro.xyz` returned the four GitHub Pages IPv4 addresses through public resolvers 1.1.1.1 and 8.8.8.8: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`.
+- The apex domain returned the four GitHub Pages IPv6 addresses: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, and `2606:50c0:8003::153`.
+- The `www` hostname CNAME points to `octavio-gr.github.io`; its resulting address records were also verified.
+- GitHub Pages Enforce HTTPS is enabled.
+- Six HTTP/HTTPS checks passed: apex HTTP, apex HTTPS, www HTTP, www HTTPS, GitHub Pages root, and the published checklist URL.
+- HTTP entry points redirected to `https://octaviogro.xyz/`; all tested final responses returned HTTP 200.
+- The `Strict-Transport-Security` response header was absent from the six tested responses. HSTS is therefore not verified as enabled.
+- CAA could not be verified using the available Windows PowerShell 5.1 `Resolve-DnsName` record-type enumeration. No conclusion about CAA presence or absence is made.
+
+Scope limitation: the results establish DNS answers, HTTPS availability, canonical redirection, and HTTP response status for the tested URLs. They do not establish HSTS enforcement, CAA configuration, a complete TLS assessment, or a comprehensive security, accessibility, or performance audit.
 ---
 ## Rule
 
