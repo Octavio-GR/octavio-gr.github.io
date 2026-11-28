@@ -1,6 +1,6 @@
 # TOROIDE — CHECKLIST MAESTRO DE CONTINUIDAD Y CIERRE
 
-**Última reconciliación:** 2026-11-18
+**Última reconciliación:** 2026-11-27
 **Repositorio:** `Octavio-GR/octavio-gr.github.io`
 **Rama de referencia:** `main`
 **Línea base:** `d153eee` — `docs: reconcile roadmap and verification statuses`
@@ -43,6 +43,7 @@ Mantener una única lista rectora de tareas, decisiones, evidencia y criterios d
 ## 2. Documentación central: estado de reconciliación
 
 ### Revisado en el alcance actual
+- [x] `docs/INDEX.md` y `docs/README.md`: verificar rutas y límites entre documentación pública, exhibits y documentación interna. Completado el 2026-11-27; 23 referencias verificadas y límites documentales aclarados. Commit: `865ac79`.
 
 - [x] `toroide/ROADMAP.md`, `docs/MILESTONES.md` y `toroide/TRACEABILITY.md`: se ajustaron las afirmaciones generales de verificación en `d153eee`; las limitaciones de cada exhibit siguen siendo autoritativas.
 - [x] `docs/EVIDENCE.md`: distingue afirmaciones, observaciones, artefactos y mediciones; el estado de despliegue de la limpieza de respaldos sigue pendiente.
@@ -55,7 +56,6 @@ Mantener una única lista rectora de tareas, decisiones, evidencia y criterios d
 ### Pendiente; revisar solo cuando corresponda a una tarea concreta
 
 - [ ] `toroide/AUDITS.md`: conciliar el resumen con informes individuales solo donde exista una discrepancia concreta. La comprobación dirigida de EOL se completó el 2026-11-11.
-- [ ] `docs/INDEX.md` y `docs/README.md`: verificar rutas y límites entre documentación pública, exhibits y documentación interna.
 - [ ] `docs/FOUNDATIONS.md`, `docs/CORE_LOOP.md` y `toroide/DESIGN_SYSTEM.md`: comprobar coherencia de principios si se modifica la arquitectura o el sistema visual.
 - [ ] `docs/IDENTITY.md` y `docs/IDENTITY_OCTAVIO.md`: distinguir identidad del proyecto y presentación profesional cuando se trabaje la narrativa de empleabilidad.
 - [ ] Mantener `toroide/DO_NOT_FORGET.md` como registro de continuidad e historia de decisiones; no copiarlo entero a esta lista.
