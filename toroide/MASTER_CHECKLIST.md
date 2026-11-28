@@ -3,7 +3,7 @@
 **Última reconciliación:** 2026-11-27
 **Repositorio:** `Octavio-GR/octavio-gr.github.io`
 **Rama de referencia:** `main`
-**Línea base:** `d153eee` — `docs: reconcile roadmap and verification statuses`
+**Línea base:** `7b0d186` — `docs: record verified deployment evidence`
 
 ## Propósito y reglas operativas
 
@@ -34,11 +34,11 @@ Mantener una única lista rectora de tareas, decisiones, evidencia y criterios d
 - [x] MNT-01: verificar el manifiesto externo de respaldos; 92 registros, 92 archivos presentes, 92 verificaciones PASS, cero ausencias y cero discrepancias.
 - [x] MNT-03: completar la corrección puntual de EOL en `toroide/AUDITS.md`; 4,829 bytes, 207 LF, cero CRLF y cero CR aislados. SHA-256: `DCE37E92E83A1D46D7F166E6C6DD5740782F227FC4EA19703B7BF33E48F4D305`.
 
-### Pendiente
+### Validaciones completadas
 
 - [x] Completar la investigación razonable de procedencia: revisar historial disponible, scripts y referencias locales. No se encontró evidencia suficiente para atribuir el origen de los siete respaldos; conservarlos sin cambios.
 - [x] Ejecutar la validación consolidada del alcance de mantenimiento: manifiesto externo PASS; inventario de respaldos completo con limitación de procedencia; higiene de respaldos rastreados PASS; corrección puntual de EOL PASS; cambios locales ajenos excluidos.
-- [x] Verificar el despliegue de `MASTER_CHECKLIST.md` después del push: HTTP 200 y coincidencia exacta entre el blob publicado y el blob del commit `8f371827742218dc5d74c3b2c851864aa9dc99b7` (SHA de blob `0e5017cb82e818d8b430ffc79dda0448a0b123d3`).
+- [x] Evidencia histórica de despliegue de `MASTER_CHECKLIST.md`: HTTP 200 y coincidencia exacta entre el blob publicado y el blob del commit `8f371827742218dc5d74c3b2c851864aa9dc99b7` (SHA de blob `0e5017cb82e818d8b430ffc79dda0448a0b123d3`).
 
 ## 2. Documentación central: estado de reconciliación
 
@@ -46,7 +46,8 @@ Mantener una única lista rectora de tareas, decisiones, evidencia y criterios d
 - [x] `docs/INDEX.md` y `docs/README.md`: verificar rutas y límites entre documentación pública, exhibits y documentación interna. Completado el 2026-11-27; 23 referencias verificadas y límites documentales aclarados. Commit: `865ac79`.
 
 - [x] `toroide/ROADMAP.md`, `docs/MILESTONES.md` y `toroide/TRACEABILITY.md`: se ajustaron las afirmaciones generales de verificación en `d153eee`; las limitaciones de cada exhibit siguen siendo autoritativas.
-- [x] `docs/EVIDENCE.md`: distingue afirmaciones, observaciones, artefactos y mediciones; el estado de despliegue de la limpieza de respaldos sigue pendiente.
+- [x] `docs/EVIDENCE.md`: distingue afirmaciones, observaciones, artefactos y mediciones. El despliegue de la limpieza de respaldos se verificó en el run #309; la publicación documental PT-018 se verificó en el run #310.
+- [x] PT-018: publicar `docs/EVIDENCE.md` y `toroide/AUDITS.md` en el commit `7b0d186`; GitHub Actions run #310: `build`, `report-build-status` y `deploy` finalizaron en estado `success`.
 - [x] `docs/PROOF.md`: conserva estados parciales o conceptuales cuando no hay evidencia suficiente para una conclusión más fuerte.
 - [x] `docs/EXHIBITS.md`: EX-001 a EX-005 mantienen estados distintos; no inferir conformidad WCAG 2.1 AA completa ni ausencia de toda actividad JavaScript de terceros.
 - [x] `docs/OBSERVATIONS.md`: se mantiene como descripción de identidad observable, no como backlog operativo.
@@ -206,14 +207,17 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 
 ## 5. Orden recomendado de ejecución
 
-1. [x] Cerrar la validación consolidada del alcance de mantenimiento, sin limpieza destructiva. La procedencia de los respaldos locales permanece desconocida; no se realizó limpieza destructiva.
-2. [ ] Recuperar referencias históricas del logo y decidir identidad visual; después reevaluar la animación y el octágono.
-3. [ ] Completar el archivo histórico de Blogger y WordPress conforme a las decisiones editoriales de PT-005; evaluar por separado cualquier publicación.
-4. [ ] Definir el alcance de la demostración matemática del toroide.
-5. [ ] Construir la narrativa profesional a partir de artefactos verificables y decidir el destino de los CV.
-6. [ ] Diagnosticar AdSense mediante inventario de URL y políticas vigentes, sin presuponer la causa.
-7. [ ] Resolver explícitamente el diseño del easter egg antes de implementarlo.
-8. [ ] Mantener las ideas aplazadas y descartadas cerradas hasta que cambien las condiciones o el usuario decida reabrirlas.
+1. [x] Cerrar el mantenimiento y la validación consolidada del repositorio. La procedencia de los respaldos locales permanece desconocida; se conservan sin cambios.
+2. [ ] Recuperar referencias históricas del logo y decidir la identidad visual; después reevaluar la animación y el octágono.
+3. [ ] PT-005: completar el archivo histórico de Blogger y WordPress conforme a las decisiones editoriales registradas. Evaluar por separado cualquier publicación.
+4. [ ] PT-004: definir el alcance de la demostración matemática del toroide.
+5. [ ] PT-006: construir la narrativa profesional a partir de artefactos verificables y decidir el destino de los CV.
+6. [ ] PT-007: diagnosticar AdSense mediante inventario de URL y políticas vigentes, sin presuponer la causa.
+7. [ ] PT-008: resolver explícitamente el diseño del easter egg antes de implementarlo.
+8. [x] PT-001: cerrado en el alcance aprobado. No reabrir sin prioridad explícita o evidencia nueva.
+9. [x] PT-002: observado, prioridad baja. No reabrir sin prioridad explícita o evidencia nueva.
+10. [x] PT-003: diferido. No reabrir sin prioridad explícita o evidencia nueva.
+11. [ ] Mantener las ideas aplazadas y descartadas cerradas hasta que cambien las condiciones o el usuario decida reabrirlas.
 
 ## 6. Criterios de cierre global
 
@@ -224,7 +228,7 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 - [ ] Las limitaciones conocidas no se expresan como capacidades verificadas.
 - [ ] Los enlaces y las rutas documentales relevantes apuntan a archivos existentes.
 - [x] La validación consolidada no deja errores conocidos sin clasificar dentro del alcance acordado; la procedencia de los respaldos queda registrada como no demostrada.
-- [ ] El commit contiene únicamente los archivos aprobados y excluye cambios locales ajenos y los seis PDF.
+- [ ] El commit de esta reconciliación contiene únicamente `toroide/MASTER_CHECKLIST.md` y excluye cambios locales ajenos y los seis PDF.
 - [x] El despliegue del checklist se comprobó después del push mediante comparación exacta del blob publicado con el commit `8f371827742218dc5d74c3b2c851864aa9dc99b7`.
 
 ## Regla para evitar ciclos de revisión
