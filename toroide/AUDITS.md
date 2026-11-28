@@ -151,7 +151,7 @@ Date:
 2026-10-28
 
 Status:
-Local maintenance completed; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51.
+Local maintenance completed; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51. The subsequent deployment of commit adc1fa5 was verified through workflow run #309; local HTTP checks confirmed both custom-domain hostnames return HTTP 200.
 
 Summary
 
@@ -166,16 +166,21 @@ Verified Findings
 - The external archive and its manifest contain 92 entries. Follow-up verification on 2026-11-27 confirmed 92/92 file-size and SHA-256 matches, with zero discrepancies.
 - GitHub Actions run #295 completed `build`, `report-build-status`, and `deploy` successfully for corrective commit 5f93d51.
 - The `Deploy to GitHub Pages` step completed successfully.
+- GitHub Actions run #309 completed `build`, `report-build-status`, and `deploy` successfully for commit `adc1fa5`.
+- Local PowerShell 5.1 checks returned HTTP 200 for `https://octaviogro.xyz/` and `https://www.octaviogro.xyz/`.
+- The `www` hostname resolved to the canonical root URL `https://octaviogro.xyz/`.
 
 Corrective Actions
 
 - Preserve the verified backup archive and manifest outside the repository.
 - Record the maintenance and deployment evidence in `docs/EVIDENCE.md`.
-- Retain the distinction between successful GitHub Pages workflow deployment and independent verification of the custom domain response.
+- Record the subsequent GitHub Pages deployment for commit adc1fa5 through workflow run #309.
+- Record the local HTTP 200 checks for the root and www hostnames, including the www-to-root redirection.
+- Limit the conclusion to HTTP availability and redirection; do not infer a full security, accessibility, or performance audit.
 
 Decision
 
-No architectural redesign or milestone reopening is required. This is a repository hygiene operation consistent with the project's existing operational-maturity principles. GitHub Pages deployment is verified through workflow run #295; the custom domain HTTP response remains independently unverified.
+No architectural redesign or milestone reopening is required. This is a repository hygiene operation consistent with the project's existing operational-maturity principles. GitHub Pages deployment is verified through workflow runs #295 and #309. Local PowerShell 5.1 checks confirmed HTTP 200 for both https://octaviogro.xyz/ and https://www.octaviogro.xyz/, with the www hostname resolving to the canonical root URL. The evidence confirms HTTP availability and redirection, not a comprehensive security, accessibility, or performance assessment.
 
 ---
 # Current Audit Status

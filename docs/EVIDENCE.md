@@ -137,7 +137,7 @@ Planned
 
 ## Repository Backup Hygiene — 2026-10-28
 
-Status: Local maintenance verified; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51.
+Status: Local maintenance verified; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51. Subsequent deployment of commit adc1fa5 was verified through workflow run #309, and both custom-domain hostnames were independently checked from the local environment.
 
 - 92 untracked `.bak` backup files were moved outside the repository.
 - A CSV manifest was generated with 92 entries.
@@ -148,7 +148,7 @@ Status: Local maintenance verified; documentation and .gitignore changes committ
 - The `.gitignore` rule and maintenance documentation were committed and pushed in df9f3b3.
 - GitHub Actions run #295 completed build, report-build-status, and deploy successfully for corrective commit 5f93d51.
 
-Scope limitation: the local archive and manifest remain outside the public repository. GitHub Actions run #295 confirms a successful GitHub Pages deployment. The custom domain HTTP response was not independently verified.
+Scope limitation: the local archive and manifest remain outside the public repository. GitHub Actions run #309 confirms successful build and deployment for commit adc1fa5. Local PowerShell 5.1 checks returned HTTP 200 for both https://octaviogro.xyz/ and https://www.octaviogro.xyz/; the www hostname resolved to the canonical root URL https://octaviogro.xyz/. These checks establish HTTP availability and redirection only; they are not a full security, accessibility, or performance audit.
 
 ---
 ## Rule
