@@ -137,17 +137,18 @@ Planned
 
 ## Repository Backup Hygiene — 2026-10-28
 
-Status: Local maintenance verified; documentation and .gitignore changes committed and pushed in df9f3b3. Deployment verification pending.
+Status: Local maintenance verified; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51.
 
 - 92 untracked `.bak` backup files were moved outside the repository.
 - A CSV manifest was generated with 92 entries.
-- Individual SHA-256 and file-size comparisons were reported as successful during the archive operation.
+- Follow-up verification on 2026-11-27 independently recalculated file sizes and SHA-256 values for all 92 manifest entries; 92/92 matched with zero discrepancies.
 - The archive and manifest are stored locally under the sibling `graveyard/repo-backups-20261028-204023` directory, outside the repository.
 - The original cleanup check reported zero remaining `.bak` files. A subsequent audit identified five additional local `.bak` files; all are ignored by `*.bak` and none are tracked.
 - The `.gitignore` rule `*.bak` was verified with `git check-ignore`.
 - The `.gitignore` rule and maintenance documentation were committed and pushed in df9f3b3.
+- GitHub Actions run #295 completed build, report-build-status, and deploy successfully for corrective commit 5f93d51.
 
-Scope limitation: the local archive and manifest remain outside the public repository. The `.gitignore` rule and maintenance documentation were committed and pushed in df9f3b3; successful deployment has not yet been verified.
+Scope limitation: the local archive and manifest remain outside the public repository. GitHub Actions run #295 confirms a successful GitHub Pages deployment. The custom domain HTTP response was not independently verified.
 
 ---
 ## Rule

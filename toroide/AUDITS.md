@@ -151,11 +151,11 @@ Date:
 2026-10-28
 
 Status:
-Local maintenance completed; documentation and .gitignore changes committed and pushed in df9f3b3. Deployment verification pending.
+Local maintenance completed; documentation and .gitignore changes committed and pushed in df9f3b3. GitHub Pages deployment verified through workflow run #295 for corrective commit 5f93d51.
 
 Summary
 
-Removed temporary `.bak` backup artifacts from the repository working tree after copying them to an external local archive. The archive operation reported successful individual SHA-256 and file-size verification for 92 files. A 92-entry CSV manifest was generated.
+Removed temporary `.bak` backup artifacts from the repository working tree after copying them to an external local archive. A 92-entry CSV manifest was generated. Follow-up verification on 2026-11-27 independently recalculated file sizes and SHA-256 values for all 92 manifest entries; all 92 matched with zero discrepancies.
 
 Verified Findings
 
@@ -163,16 +163,19 @@ Verified Findings
 - `.gitignore` contains the `*.bak` exclusion rule.
 - `git check-ignore` confirms the rule matches a representative backup path.
 - The `.gitignore` exclusion rule and maintenance documentation were committed and pushed in df9f3b3.
+- The external archive and its manifest contain 92 entries. Follow-up verification on 2026-11-27 confirmed 92/92 file-size and SHA-256 matches, with zero discrepancies.
+- GitHub Actions run #295 completed `build`, `report-build-status`, and `deploy` successfully for corrective commit 5f93d51.
+- The `Deploy to GitHub Pages` step completed successfully.
 
 Corrective Actions
 
 - Preserve the verified backup archive and manifest outside the repository.
-- Record the maintenance evidence in `docs/EVIDENCE.md`.
-- Verify the deployment associated with the published commit and record the observed result.
+- Record the maintenance and deployment evidence in `docs/EVIDENCE.md`.
+- Retain the distinction between successful GitHub Pages workflow deployment and independent verification of the custom domain response.
 
 Decision
 
-No architectural redesign or milestone reopening is required. This is a repository hygiene operation consistent with the project's existing operational-maturity principles.
+No architectural redesign or milestone reopening is required. This is a repository hygiene operation consistent with the project's existing operational-maturity principles. GitHub Pages deployment is verified through workflow run #295; the custom domain HTTP response remains independently unverified.
 
 ---
 # Current Audit Status
