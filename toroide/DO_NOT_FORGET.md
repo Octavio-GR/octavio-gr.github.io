@@ -27,10 +27,13 @@ Este archivo reemplaza la lista plana de recordatorios por un registro de contin
 - **No asumir:** que requiere una interacción o un exhibit nuevo.
 
 ### DF-004 — Toroid mathematics
-- **Estado propuesto:** Activa.
-- **Motivo:** coincide con el objetivo confirmado de mantener un laboratorio técnico.
-- **Siguiente paso:** definir qué aspecto matemático se quiere explicar y qué demostración verificable lo hará comprensible.
-- **Criterio de cierre:** explicación precisa, fuente o derivación identificable, visualización fiel si corresponde y límites documentados.
+
+- **Estado:** Completada en alcance introductorio.
+- **Decisión de alcance:** estudiar la ecuación cartesiana de un toro circular anular y comprender el significado de sus dos radios.
+- **Entregable:** `toroide/TORUS_EQUATION.md`.
+- **Fuente:** Eric W. Weisstein, "Torus", Wolfram MathWorld.
+- **Límite:** no requiere derivaciones avanzadas ni visualización interactiva.
+- **Distinción:** este modelo matemático no establece equivalencia geométrica con el símbolo visual B04.
 
 ### DF-005 — Blog migration (`redrogue.blogspot.com`)
 - **Estado:** Activa.
@@ -93,3 +96,4 @@ Este archivo reemplaza la lista plana de recordatorios por un registro de contin
 - 2026-10-28: borrador inicial de clasificación preparado para revisión; no integrado en `main`.
 - 2026-10-28: Papa Pascual eggs marcada Aplazada y concepto del cubo Rubik marcado Descartada por decisión explícita del usuario.
 - 2026-10-28: incorporado el aviso de AdSense aportado por el usuario; las URLs causantes siguen sin determinarse. No integrado en `main`.
+- 2026-12-02: PT-004 cerrado en alcance introductorio; documentada la ecuacion del toro circular.

@@ -1,6 +1,6 @@
 # TOROIDE — CHECKLIST MAESTRO DE CONTINUIDAD Y CIERRE
 
-**Última reconciliación:** 2026-11-28
+**Última reconciliación:** 2026-12-02
 **Repositorio:** `Octavio-GR/octavio-gr.github.io`
 **Rama de referencia:** `main`
 **Línea base:** `7b0d186` — `docs: record verified deployment evidence`
@@ -106,10 +106,13 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 
 ### PT-004 — Matemáticas del toroide
 
-- **Estado:** Activo propuesto; alcance por definir.
-- **Fuente:** `toroide/DO_NOT_FORGET.md` (DF-004).
-- **Acción:** elegir el concepto matemático que se quiere explicar y la demostración o derivación verificable que lo sustenta.
-- **Criterio de cierre:** explicación precisa, fuente o derivación identificable y visualización fiel si se necesita, con límites documentados.
+- **Estado:** Completado en el alcance introductorio acordado.
+- **Fuente:** `toroide/DO_NOT_FORGET.md` (DF-004); Eric W. Weisstein, "Torus", Wolfram MathWorld.
+- **Alcance:** comprender la ecuación cartesiana de la superficie de un toro circular anular y el significado de sus dos radios.
+- **Artefacto:** `toroide/TORUS_EQUATION.md`.
+- **Límite:** no incluye derivaciones avanzadas, cálculo de área o volumen, ni visualización interactiva.
+- **Distinción geométrica:** la ecuación matemática del toro no demuestra equivalencia geométrica con el símbolo visual B04.
+- **Criterio de cierre:** ficha introductoria con ecuación, variables, condición geométrica, interpretación y fuente identificable.
 
 ### PT-005 — Archivo y posible migración del blog histórico
 
@@ -211,7 +214,7 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 1. [x] Cerrar el mantenimiento y la validación consolidada del repositorio. La procedencia de los respaldos locales permanece desconocida; se conservan sin cambios.
 2. [ ] Recuperar referencias históricas del logo y decidir la identidad visual; después reevaluar la animación y el octágono.
 3. [ ] PT-005: completar el archivo histórico de Blogger y WordPress conforme a las decisiones editoriales registradas. Evaluar por separado cualquier publicación.
-4. [ ] PT-004: definir el alcance de la demostración matemática del toroide.
+4. [x] PT-004: documentar la ecuación introductoria del toroide circular, sus parámetros y límites.
 5. [ ] PT-006: construir la narrativa profesional a partir de artefactos verificables y decidir el destino de los CV.
 6. [ ] PT-007: diagnosticar AdSense mediante inventario de URL y políticas vigentes, sin presuponer la causa.
 7. [ ] PT-008: resolver explícitamente el diseño del easter egg antes de implementarlo.
