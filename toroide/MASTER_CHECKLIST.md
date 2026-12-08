@@ -1,6 +1,6 @@
 # TOROIDE — CHECKLIST MAESTRO DE CONTINUIDAD Y CIERRE
 
-**Última reconciliación:** 2026-12-02
+**Última reconciliación:** 2026-12-07
 **Repositorio:** `Octavio-GR/octavio-gr.github.io`
 **Rama de referencia:** `main`
 **Línea base:** `7b0d186` — `docs: record verified deployment evidence`
@@ -114,10 +114,10 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 - **Distinción geométrica:** la ecuación matemática del toro no demuestra equivalencia geométrica con el símbolo visual B04.
 - **Criterio de cierre:** ficha introductoria con ecuación, variables, condición geométrica, interpretación y fuente identificable.
 
-### PT-005 — Archivo y posible migración del blog histórico
+### PT-005 — Archivo histórico y nueva arquitectura editorial
 
-- **Estado:** En curso; inventario y criterios editoriales reconciliados. La ejecución del archivo y cualquier publicación/migración siguen pendientes.
-- **Fuente:** `toroide/DO_NOT_FORGET.md` (DF-005); origen indicado: `redrogue.blogspot.com`. El archivo histórico integra Blogger y su continuación gradual en WordPress.
+- **Estado:** En curso. Inventario histórico y clasificación editorial reconciliados; 12 de 31 adaptaciones B tienen borrador. La nueva arquitectura está decidida, pero su diseño técnico detallado, implementación, migración y despliegue siguen pendientes.
+- **Fuente:** `toroide/DO_NOT_FORGET.md` (DF-005); origen histórico indicado: `redrogue.blogspot.com`. Evidencia de recuperación, clasificación y borradores en el repositorio privado `Octavio-GR/toroide-private-evidence`.
 - **Decisiones editoriales confirmadas por el usuario:**
   - Conservar el contenido recuperable de Blogger y WordPress, incluidas todas las revisiones y versiones; no es necesario elegir una única versión editorial principal.
   - Conservar las publicaciones de 2007–2012 como archivo histórico.
@@ -126,8 +126,43 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
   - Conservar los comentarios y sus datos de procedencia como registros de archivo.
   - Incorporar medios o comentarios a una publicación únicamente cuando exista evidencia suficiente de su asociación. Si no existe, no incorporarlos a esa publicación; no inferir ni reconstruir asociaciones.
   - Revisar atribución, derechos y participación de terceros antes de hacer público cualquier contenido. La recuperación integral no equivale a publicación integral.
-- **Acción:** preservar el material recuperado y su procedencia; organizar el archivo histórico y privado según las decisiones anteriores. No importar todo en bloque ni descartar originales, revisiones, medios o comentarios por falta de asociación.
-- **Criterio de cierre:** inventario y destinos de archivo registrados; contenido privado separado del contenido candidato a publicación; medios y comentarios sin asociación demostrable excluidos de las publicaciones; atribución y derechos revisados para cada elemento que se pretenda publicar.
+  - La clasificación editorial A/B/C determina el tratamiento, pero no sustituye la aprobación final ni la verificación de publicación.
+- **Inventario reconciliado:**
+  - 64 publicaciones: 54 registros Blogger y 10 registros WordPress.
+  - 10 páginas y 132 referencias multimedia.
+  - Clasificación de las 64 publicaciones: A = 1; B = 31; C = 32; sin identificadores sin mapear.
+  - Adaptaciones B: 12 borradores preparados de 31 registros; 19 permanecen sin borrador.
+  - Limitaciones de recuperación: faltan los binarios de medios; no se dispone del Blogger Takeout ZIP ni de `wp-content/uploads`; el objeto de video de `NO Mirar` no contiene binario ni texto recuperable; nueve entradas WordPress carecen del HTML original Blogger en el CSV.
+  - Los comentarios inventariados no tienen asociaciones demostradas con publicaciones o páginas dentro del paquete; no asignarlos por inferencia.
+- **Destino editorial:**
+  - **A — Publicar sin cambios sustanciales:** 1 registro. La clasificación A no demuestra que exista una publicación activa en la nueva plataforma.
+  - **B — Adaptar y publicar como contenido nuevo:** 31 registros. Los borradores son material de trabajo privado, no publicaciones aprobadas. Cada adaptación conservará el vínculo con su identificador histórico y recibirá identidad editorial nueva después de aprobación.
+  - **C — Archivo histórico únicamente:** 32 registros. No publicar en el blog nuevo en su forma actual.
+  - No sobrescribir originales, no asignar identificadores de versión antes de aprobar borradores y no reproducir contenido de terceros sin autorización.
+- **QA histórico:** `wp-109` cuenta con revisión de fuente archivada `ARCHIVE_SOURCE_QA_PASS / NEW_PUBLICATION_TARGET_PENDING`. El hosting/WordPress histórico fue retirado; no existe un destino WordPress activo que deba reimportarse. La QA de renderizado corresponde a la nueva plataforma cuando exista.
+- **Nueva arquitectura editorial — decisión confirmada:**
+  - Construir un **blog estático personalizado e integrado con Proyecto Toroide**.
+  - Dominio previsto: `blog.octaviogro.xyz`.
+  - `octaviogro.xyz` permanece como sitio principal; `redrogue.blogspot.com` se conserva como archivo Blogger durante la transición; WordPress queda retirado y no es destino de implementación.
+  - Repositorio independiente sugerido: `Octavio-GR/toroide-blog` (nombre provisional; no creado ni aprobado como recurso existente).
+  - La plataforma de hosting y el mecanismo final de despliegue permanecen por decidir y verificar.
+  - Priorizar HTML5 semántico, CSS estático, accesibilidad WCAG 2.1 AA y ausencia de runtime JavaScript en el blog publicado. Un generador de compilación puede producir HTML, CSS, XML y recursos estáticos; PowerShell 5.1 es una opción de implementación, no una decisión cerrada.
+  - Modelo de contenido previsto: identificador editorial, identificador histórico, título, slug, fechas, categoría, etiquetas, estado editorial, URL de origen, hash de contenido y URL canónica. No inventar valores ausentes.
+- **Plan de arquitectura y ejecución:**
+  - [ ] **FOUNDATIONS:** documentar arquitectura, límites entre sitio principal/blog/archivo, modelo de contenido, taxonomías, estructura de directorios, estrategia de URL, requisitos de hosting y criterios de aceptación.
+  - [ ] **FOUNDATIONS:** decidir repositorio y hosting; verificar disponibilidad y capacidades antes de crear recursos o asumir compatibilidad con GitHub Pages.
+  - [ ] **FOUNDATIONS:** definir el mapa de rutas históricas y la estrategia de preservación/redirects. No asumir que GitHub Pages ofrece redirecciones HTTP 301 generales; cualquier alternativa debe probarse.
+  - [ ] **DESIGN SYSTEM:** adaptar la identidad visual y los tokens existentes de Toroide al blog; validar contraste, jerarquía, navegación, foco visible y diseño adaptable.
+  - [ ] **IMPLEMENTATION:** construir plantillas estáticas para inicio, artículo, archivo, categorías, etiquetas, acerca de y error 404; definir navegación y metadatos.
+  - [ ] **IMPLEMENTATION:** generar feed XML, sitemap y `robots.txt`; validar enlaces internos, canonicalización, codificación, HTML y accesibilidad.
+  - [ ] **IMPLEMENTATION:** definir y probar el generador de compilación; validar que la salida publicada no dependa de JavaScript de ejecución.
+  - [ ] **MIGRATION:** migrar únicamente contenido con destino editorial aprobado; preservar originales y trazabilidad por `legacy_id`; excluir C y material sin autorización.
+  - [ ] **MIGRATION:** comprobar integridad de texto, metadatos, medios asociados con evidencia, enlaces y hashes antes de aprobar cada lote.
+  - [ ] **DEPLOYMENT:** verificar DNS, dominio personalizado, HTTPS, URL canónica, hosting y despliegue en un entorno controlado.
+  - [ ] **DEPLOYMENT:** probar rutas antiguas y estrategia de redirección; mantener Blogger disponible hasta completar validación y decidir expresamente la transición.
+- **Restricciones de ejecución vigentes:** no modificar el sitio público ni desplegar contenido del blog durante la fase de planificación; no crear repositorios, cambiar DNS ni publicar sin autorización explícita. La actualización de este checklist no equivale a implementar o desplegar la arquitectura.
+- **Acción inmediata:** completar FOUNDATIONS y documentar decisiones técnicas verificables antes de crear el repositorio o modificar DNS.
+- **Criterio de cierre PT-005:** archivo histórico y procedencia preservados; destinos editoriales aprobados; nueva arquitectura documentada y validada; plataforma, rutas y estrategia de transición verificadas; contenido migrado por lotes con QA; despliegue y publicación autorizados y comprobados por separado.
 
 ### PT-006 — Narrativa profesional basada en evidencia
 
@@ -213,7 +248,7 @@ Los identificadores PT son referencias operativas creadas para esta lista, no id
 
 1. [x] Cerrar el mantenimiento y la validación consolidada del repositorio. La procedencia de los respaldos locales permanece desconocida; se conservan sin cambios.
 2. [ ] Recuperar referencias históricas del logo y decidir la identidad visual; después reevaluar la animación y el octágono.
-3. [ ] PT-005: completar el archivo histórico de Blogger y WordPress conforme a las decisiones editoriales registradas. Evaluar por separado cualquier publicación.
+3. [ ] PT-005: preservar y cerrar el archivo histórico; completar FOUNDATIONS y después DESIGN SYSTEM, IMPLEMENTATION, MIGRATION y DEPLOYMENT del blog estático en `blog.octaviogro.xyz`, con aprobación editorial y QA por separado. No desplegar ni migrar en bloque.
 4. [x] PT-004: documentar la ecuación introductoria del toroide circular, sus parámetros y límites.
 5. [ ] PT-006: construir la narrativa profesional a partir de artefactos verificables y decidir el destino de los CV.
 6. [ ] PT-007: diagnosticar AdSense mediante inventario de URL y políticas vigentes, sin presuponer la causa.
